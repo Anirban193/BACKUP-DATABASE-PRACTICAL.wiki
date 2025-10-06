@@ -362,6 +362,84 @@ Starting Control File and SPFILE Autobackup at 06-OCT-25
 piece handle=/u01/app/oracle/fast_recovery_area/ORCL/autobackup/2025_10_06/o1_mf_s_1213831651_ng80rctv_.bkp comment=NONE
 Finished Control File and SPFILE Autobackup at 06-OCT-25
 
+RMAN> backup incremental level 0 database;
+
+Starting backup at 07-OCT-25
+using channel ORA_DISK_1
+channel ORA_DISK_1: starting incremental level 0 datafile backup set
+channel ORA_DISK_1: specifying datafile(s) in backup set
+input datafile file number=00001 name=/u01/app/oracle/oradata/ORCL/system01.dbf
+input datafile file number=00003 name=/u01/app/oracle/oradata/ORCL/sysaux01.dbf
+input datafile file number=00004 name=/u01/app/oracle/oradata/ORCL/undotbs01.dbf
+input datafile file number=00010 name=/u01/app/oracle/oradata/ORCL/stock01.dbf
+input datafile file number=00009 name=/u01/app/oracle/oradata/ORCL/udoy01.dbf
+input datafile file number=00008 name=/u01/app/oracle/oradata/ORCL/dev01.dbf
+input datafile file number=00005 name=/u01/app/oracle/oradata/ORCL/sha01.dbf
+input datafile file number=00002 name=/u01/app/oracle/oradata/ORCL/sha02.dbf
+input datafile file number=00007 name=/u01/app/oracle/oradata/ORCL/users01.dbf
+channel ORA_DISK_1: starting piece 1 at 07-OCT-25
+channel ORA_DISK_1: finished piece 1 at 07-OCT-25
+piece handle=/u01/app/oracle/fast_recovery_area/ORCL/backupset/2025_10_07/o1_mf_nnnd0_TAG20251007T011450_ng871lfo_.bkp tag=TAG20251007T011450 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:55
+Finished backup at 07-OCT-25
+
+Starting Control File and SPFILE Autobackup at 07-OCT-25
+piece handle=/u01/app/oracle/fast_recovery_area/ORCL/autobackup/2025_10_07/o1_mf_s_1213838145_ng8739wv_.bkp comment=NONE
+Finished Control File and SPFILE Autobackup at 07-OCT-25
+
+RMAN> backup incremental level 1 database;
+
+Starting backup at 07-OCT-25
+using channel ORA_DISK_1
+channel ORA_DISK_1: starting incremental level 1 datafile backup set
+channel ORA_DISK_1: specifying datafile(s) in backup set
+input datafile file number=00001 name=/u01/app/oracle/oradata/ORCL/system01.dbf
+input datafile file number=00003 name=/u01/app/oracle/oradata/ORCL/sysaux01.dbf
+input datafile file number=00004 name=/u01/app/oracle/oradata/ORCL/undotbs01.dbf
+input datafile file number=00010 name=/u01/app/oracle/oradata/ORCL/stock01.dbf
+input datafile file number=00009 name=/u01/app/oracle/oradata/ORCL/udoy01.dbf
+input datafile file number=00008 name=/u01/app/oracle/oradata/ORCL/dev01.dbf
+input datafile file number=00005 name=/u01/app/oracle/oradata/ORCL/sha01.dbf
+input datafile file number=00002 name=/u01/app/oracle/oradata/ORCL/sha02.dbf
+input datafile file number=00007 name=/u01/app/oracle/oradata/ORCL/users01.dbf
+channel ORA_DISK_1: starting piece 1 at 07-OCT-25
+channel ORA_DISK_1: finished piece 1 at 07-OCT-25
+piece handle=/u01/app/oracle/fast_recovery_area/ORCL/backupset/2025_10_07/o1_mf_nnnd1_TAG20251007T011842_ng878tcb_.bkp tag=TAG20251007T011842 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:25
+Finished backup at 07-OCT-25
+
+Starting Control File and SPFILE Autobackup at 07-OCT-25
+piece handle=/u01/app/oracle/fast_recovery_area/ORCL/autobackup/2025_10_07/o1_mf_s_1213838347_ng879mkp_.bkp comment=NONE
+Finished Control File and SPFILE Autobackup at 07-OCT-25
+
+RMAN> backup cumulative incremental level 1 database;
+
+Starting backup at 07-OCT-25
+using channel ORA_DISK_1
+channel ORA_DISK_1: starting incremental level 1 datafile backup set
+channel ORA_DISK_1: specifying datafile(s) in backup set
+input datafile file number=00001 name=/u01/app/oracle/oradata/ORCL/system01.dbf
+input datafile file number=00003 name=/u01/app/oracle/oradata/ORCL/sysaux01.dbf
+input datafile file number=00004 name=/u01/app/oracle/oradata/ORCL/undotbs01.dbf
+input datafile file number=00010 name=/u01/app/oracle/oradata/ORCL/stock01.dbf
+input datafile file number=00009 name=/u01/app/oracle/oradata/ORCL/udoy01.dbf
+input datafile file number=00008 name=/u01/app/oracle/oradata/ORCL/dev01.dbf
+input datafile file number=00005 name=/u01/app/oracle/oradata/ORCL/sha01.dbf
+input datafile file number=00002 name=/u01/app/oracle/oradata/ORCL/sha02.dbf
+input datafile file number=00007 name=/u01/app/oracle/oradata/ORCL/users01.dbf
+channel ORA_DISK_1: starting piece 1 at 07-OCT-25
+channel ORA_DISK_1: finished piece 1 at 07-OCT-25
+piece handle=/u01/app/oracle/fast_recovery_area/ORCL/backupset/2025_10_07/o1_mf_nnnd1_TAG20251007T012141_ng87gg2d_.bkp tag=TAG20251007T012141 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:26
+Finished backup at 07-OCT-25
+
+Starting Control File and SPFILE Autobackup at 07-OCT-25
+piece handle=/u01/app/oracle/fast_recovery_area/ORCL/autobackup/2025_10_07/o1_mf_s_1213838527_ng87h789_.bkp comment=NONE
+Finished Control File and SPFILE Autobackup at 07-OCT-25
+
+
+
+
 
 
 
