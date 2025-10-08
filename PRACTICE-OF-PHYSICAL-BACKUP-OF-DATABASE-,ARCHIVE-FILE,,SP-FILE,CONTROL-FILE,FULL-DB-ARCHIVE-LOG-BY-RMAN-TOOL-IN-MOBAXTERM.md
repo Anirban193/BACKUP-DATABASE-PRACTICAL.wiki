@@ -520,7 +520,442 @@ Starting Control File and SPFILE Autobackup at 07-OCT-25
 piece handle=/u01/app/oracle/fast_recovery_area/ORCL/autobackup/2025_10_07/o1_mf_s_1213839139_ng882d2x_.bkp comment=NONE
 Finished Control File and SPFILE Autobackup at 07-OCT-25
 
-RMAN>
+
+_**HOW TO RESTORE AND RECOVER CONTROL FILE WHEN LOST/DELETED/REMOVED??**_
+
+_**TERMIANL 1:**_
+
+
+login as: oracle
+oracle@192.168.31.98's password:
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │                 • MobaXterm Personal Edition v25.1 •                 │
+    │               (SSH client, X server and network tools)               │
+    │                                                                      │
+    │ ⮞ SSH session to oracle@192.168.31.98                                │
+    │   • Direct SSH      :  ✓                                             │
+    │   • SSH compression :  ✓                                             │
+    │   • SSH-browser     :  ✓                                             │
+    │   • X11-forwarding  :  ✓  (remote display is forwarded through SSH)  │
+    │                                                                      │
+    │ ⮞ For more info, ctrl+click on help or visit our website.            │
+    └──────────────────────────────────────────────────────────────────────┘
+
+Last login: Wed Oct  8 12:34:04 2025 from anirbanbasak.lan
+[oracle@localhost ~]$ . oraenv
+ORACLE_SID = [oracle] ? orcl
+The Oracle base has been set to /u01/app/oracle
+[oracle@localhost ~]$ sqlplus / as sysdba
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Wed Oct 8 12:41:57 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.3.0.0.0
+
+SQL> !rman target /
+
+Recovery Manager: Release 19.0.0.0.0 - Production on Wed Oct 8 12:42:08 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: ORCL (DBID=1740999303)
+
+RMAN> list backup;
+
+using target database control file instead of recovery catalog
+
+List of Backup Sets
+===================
+
+
+BS Key  Size       Device Type Elapsed Time Completion Time
+------- ---------- ----------- ------------ ---------------
+41      44.16M     DISK        00:00:00     07-OCT-25
+        BP Key: 41   Status: AVAILABLE  Compressed: NO  Tag: TAG20251007T130655
+        Piece Name: /u01/app/oracle/fast_recovery_area/ORCL/backupset/2025_10_07/o1_mf_annnn_TAG20251007T130655_ng9jrq66_.bkp
+
+  List of Archived Logs in backup set 41
+  Thrd Seq     Low SCN    Low Time  Next SCN   Next Time
+  ---- ------- ---------- --------- ---------- ---------
+  1    13      2319696    06-OCT-25 2330644    06-OCT-25
+  1    14      2330644    06-OCT-25 2330687    06-OCT-25
+  1    15      2330687    06-OCT-25 2438981    07-OCT-25
+  1    16      2438981    07-OCT-25 2446591    07-OCT-25
+
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+42      Full    1.26G      DISK        00:00:32     07-OCT-25
+        BP Key: 42   Status: AVAILABLE  Compressed: NO  Tag: TAG20251007T130658
+        Piece Name: /u01/app/oracle/fast_recovery_area/ORCL/backupset/2025_10_07/o1_mf_nnndf_TAG20251007T130658_ng9jrtj5_.bkp
+  List of Datafiles in backup set 42
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  1       Full 2446603    07-OCT-25              NO    /u01/app/oracle/oradata/ORCL/system01.dbf
+  2       Full 2446603    07-OCT-25              NO    /u01/app/oracle/oradata/ORCL/sha02.dbf
+  3       Full 2446603    07-OCT-25              NO    /u01/app/oracle/oradata/ORCL/sysaux01.dbf
+  4       Full 2446603    07-OCT-25              NO    /u01/app/oracle/oradata/ORCL/undotbs01.dbf
+  5       Full 2446603    07-OCT-25              NO    /u01/app/oracle/oradata/ORCL/sha01.dbf
+  7       Full 2446603    07-OCT-25              NO    /u01/app/oracle/oradata/ORCL/users01.dbf
+  8       Full 2446603    07-OCT-25              NO    /u01/app/oracle/oradata/ORCL/dev01.dbf
+  9       Full 2446603    07-OCT-25              NO    /u01/app/oracle/oradata/ORCL/udoy01.dbf
+  10      Full 2446603    07-OCT-25              NO    /u01/app/oracle/oradata/ORCL/stock01.dbf
+
+BS Key  Size       Device Type Elapsed Time Completion Time
+------- ---------- ----------- ------------ ---------------
+43      4.50K      DISK        00:00:00     07-OCT-25
+        BP Key: 43   Status: AVAILABLE  Compressed: NO  Tag: TAG20251007T130733
+        Piece Name: /u01/app/oracle/fast_recovery_area/ORCL/backupset/2025_10_07/o1_mf_annnn_TAG20251007T130733_ng9jsy1f_.bkp
+
+  List of Archived Logs in backup set 43
+  Thrd Seq     Low SCN    Low Time  Next SCN   Next Time
+  ---- ------- ---------- --------- ---------- ---------
+  1    17      2446591    07-OCT-25 2446624    07-OCT-25
+
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+44      Full    10.20M     DISK        00:00:00     07-OCT-25
+        BP Key: 44   Status: AVAILABLE  Compressed: NO  Tag: TAG20251007T130735
+        Piece Name: /u01/app/oracle/fast_recovery_area/ORCL/autobackup/2025_10_07/o1_mf_s_1213880855_ng9jszlr_.bkp
+  SPFILE Included: Modification time: 07-OCT-25
+  SPFILE db_unique_name: ORCL
+  Control File Included: Ckp SCN: 2446637      Ckp time: 07-OCT-25
+
+RMAN> delete backup;
+
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=57 device type=DISK
+
+List of Backup Pieces
+BP Key  BS Key  Pc# Cp# Status      Device Type Piece Name
+------- ------- --- --- ----------- ----------- ----------
+41      41      1   1   AVAILABLE   DISK        /u01/app/oracle/fast_recovery_area/ORCL/backupset/2025_10_07/o1_mf_annnn_TAG20251007T130655_ng9jrq66_.bkp
+42      42      1   1   AVAILABLE   DISK        /u01/app/oracle/fast_recovery_area/ORCL/backupset/2025_10_07/o1_mf_nnndf_TAG20251007T130658_ng9jrtj5_.bkp
+43      43      1   1   AVAILABLE   DISK        /u01/app/oracle/fast_recovery_area/ORCL/backupset/2025_10_07/o1_mf_annnn_TAG20251007T130733_ng9jsy1f_.bkp
+44      44      1   1   AVAILABLE   DISK        /u01/app/oracle/fast_recovery_area/ORCL/autobackup/2025_10_07/o1_mf_s_1213880855_ng9jszlr_.bkp
+
+Do you really want to delete the above objects (enter YES or NO)? yes
+deleted backup piece
+backup piece handle=/u01/app/oracle/fast_recovery_area/ORCL/backupset/2025_10_07/o1_mf_annnn_TAG20251007T130655_ng9jrq66_.bkp RECID=41 STAMP=1213880815
+deleted backup piece
+backup piece handle=/u01/app/oracle/fast_recovery_area/ORCL/backupset/2025_10_07/o1_mf_nnndf_TAG20251007T130658_ng9jrtj5_.bkp RECID=42 STAMP=1213880818
+deleted backup piece
+backup piece handle=/u01/app/oracle/fast_recovery_area/ORCL/backupset/2025_10_07/o1_mf_annnn_TAG20251007T130733_ng9jsy1f_.bkp RECID=43 STAMP=1213880854
+deleted backup piece
+backup piece handle=/u01/app/oracle/fast_recovery_area/ORCL/autobackup/2025_10_07/o1_mf_s_1213880855_ng9jszlr_.bkp RECID=44 STAMP=1213880855
+Deleted 4 objects
+
+
+RMAN> backup database plus archivelog;
+
+
+Starting backup at 08-OCT-25
+current log archived
+using channel ORA_DISK_1
+channel ORA_DISK_1: starting archived log backup set
+channel ORA_DISK_1: specifying archived log(s) in backup set
+input archived log thread=1 sequence=13 RECID=9 STAMP=1213830985
+input archived log thread=1 sequence=14 RECID=10 STAMP=1213831056
+input archived log thread=1 sequence=15 RECID=11 STAMP=1213870575
+input archived log thread=1 sequence=16 RECID=12 STAMP=1213880814
+input archived log thread=1 sequence=17 RECID=13 STAMP=1213880853
+input archived log thread=1 sequence=18 RECID=14 STAMP=1213965296
+input archived log thread=1 sequence=19 RECID=15 STAMP=1213965776
+channel ORA_DISK_1: starting piece 1 at 08-OCT-25
+channel ORA_DISK_1: finished piece 1 at 08-OCT-25
+piece handle=/u01/app/oracle/fast_recovery_area/ORCL/backupset/2025_10_08/o1_mf_annnn_TAG20251008T124256_ngd3qrff_.bkp tag=TAG20251008T124256 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:01
+Finished backup at 08-OCT-25
+
+Starting backup at 08-OCT-25
+using channel ORA_DISK_1
+channel ORA_DISK_1: starting full datafile backup set
+channel ORA_DISK_1: specifying datafile(s) in backup set
+input datafile file number=00001 name=/u01/app/oracle/oradata/ORCL/system01.dbf
+input datafile file number=00003 name=/u01/app/oracle/oradata/ORCL/sysaux01.dbf
+input datafile file number=00004 name=/u01/app/oracle/oradata/ORCL/undotbs01.dbf
+input datafile file number=00010 name=/u01/app/oracle/oradata/ORCL/stock01.dbf
+input datafile file number=00009 name=/u01/app/oracle/oradata/ORCL/udoy01.dbf
+input datafile file number=00008 name=/u01/app/oracle/oradata/ORCL/dev01.dbf
+input datafile file number=00005 name=/u01/app/oracle/oradata/ORCL/sha01.dbf
+input datafile file number=00002 name=/u01/app/oracle/oradata/ORCL/sha02.dbf
+input datafile file number=00007 name=/u01/app/oracle/oradata/ORCL/users01.dbf
+channel ORA_DISK_1: starting piece 1 at 08-OCT-25
+channel ORA_DISK_1: finished piece 1 at 08-OCT-25
+piece handle=/u01/app/oracle/fast_recovery_area/ORCL/backupset/2025_10_08/o1_mf_nnndf_TAG20251008T124257_ngd3qsq9_.bkp tag=TAG20251008T124257 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:55
+Finished backup at 08-OCT-25
+
+Starting backup at 08-OCT-25
+current log archived
+using channel ORA_DISK_1
+channel ORA_DISK_1: starting archived log backup set
+channel ORA_DISK_1: specifying archived log(s) in backup set
+input archived log thread=1 sequence=20 RECID=16 STAMP=1213965833
+channel ORA_DISK_1: starting piece 1 at 08-OCT-25
+channel ORA_DISK_1: finished piece 1 at 08-OCT-25
+piece handle=/u01/app/oracle/fast_recovery_area/ORCL/backupset/2025_10_08/o1_mf_annnn_TAG20251008T124353_ngd3skdz_.bkp tag=TAG20251008T124353 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:01
+Finished backup at 08-OCT-25
+
+Starting Control File and SPFILE Autobackup at 08-OCT-25
+piece handle=/u01/app/oracle/fast_recovery_area/ORCL/autobackup/2025_10_08/o1_mf_s_1213965834_ngd3slyr_.bkp comment=NONE
+Finished Control File and SPFILE Autobackup at 08-OCT-25
+
+TERMINAL 2
+
+login as: oracle
+oracle@192.168.31.98's password:
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │                 • MobaXterm Personal Edition v25.1 •                 │
+    │               (SSH client, X server and network tools)               │
+    │                                                                      │
+    │ ⮞ SSH session to oracle@192.168.31.98                                │
+    │   • Direct SSH      :  ✓                                             │
+    │   • SSH compression :  ✓                                             │
+    │   • SSH-browser     :  ✓                                             │
+    │   • X11-forwarding  :  ✓  (remote display is forwarded through SSH)  │
+    │                                                                      │
+    │ ⮞ For more info, ctrl+click on help or visit our website.            │
+    └──────────────────────────────────────────────────────────────────────┘
+
+Last login: Wed Oct  8 12:36:26 2025 from anirbanbasak.lan
+[oracle@localhost ~]$ cd /u01/app/oracle/oradata/ORCL
+[oracle@localhost ORCL]$ ll
+total 2956192
+-rw-r-----. 1 oracle oinstall  10600448 Oct  8 12:44 control01.ctl
+-rw-r-----. 1 oracle oinstall  41951232 Oct  8 12:43 dev01.dbf
+-rw-r-----. 1 oracle oinstall 209715712 Oct  8 12:42 redo01.log
+-rw-r-----. 1 oracle oinstall 209715712 Oct  8 12:43 redo02.log
+-rw-r-----. 1 oracle oinstall 209715712 Oct  8 12:43 redo03.log
+-rw-r-----. 1 oracle oinstall  31465472 Oct  8 12:43 sha01.dbf
+-rw-r-----. 1 oracle oinstall  20979712 Oct  8 12:43 sha02.dbf
+-rw-r-----. 1 oracle oinstall 314580992 Oct  8 12:43 stock01.dbf
+-rw-r-----. 1 oracle oinstall 608182272 Oct  8 12:43 sysaux01.dbf
+-rw-r-----. 1 oracle oinstall 954212352 Oct  8 12:43 system01.dbf
+-rw-r-----. 1 oracle oinstall  33562624 Oct  6 22:00 temp01.dbf
+-rw-r-----. 1 oracle oinstall  52436992 Oct  8 12:43 udoy01.dbf
+-rw-r-----. 1 oracle oinstall 356524032 Oct  8 12:43 undotbs01.dbf
+-rw-r-----. 1 oracle oinstall   5251072 Oct  8 12:43 users01.dbf
+[oracle@localhost ORCL]$ rm control01.ctl
+[oracle@localhost ORCL]$
+
+
+_**TERMINAL 3:**_
+
+
+login as: oracle
+oracle@192.168.31.98's password:
+    ┌──────────────────────────────────────────────────────────────────────┐
+    │                 • MobaXterm Personal Edition v25.1 •                 │
+    │               (SSH client, X server and network tools)               │
+    │                                                                      │
+    │ ⮞ SSH session to oracle@192.168.31.98                                │
+    │   • Direct SSH      :  ✓                                             │
+    │   • SSH compression :  ✓                                             │
+    │   • SSH-browser     :  ✓                                             │
+    │   • X11-forwarding  :  ✓  (remote display is forwarded through SSH)  │
+    │                                                                      │
+    │ ⮞ For more info, ctrl+click on help or visit our website.            │
+    └──────────────────────────────────────────────────────────────────────┘
+
+Last login: Wed Oct  8 12:33:08 2025
+[oracle@localhost ~]$ . oraenv
+ORACLE_SID = [oracle] ? orcl
+The Oracle base has been set to /u01/app/oracle
+[oracle@localhost ~]$ sqlplus / as sysdba
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Wed Oct 8 12:34:25 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+
+Connected to an idle instance.
+
+SQL> startup
+ORACLE instance started.
+
+Total System Global Area 1140849904 bytes
+Fixed Size                  8895728 bytes
+Variable Size             301989888 bytes
+Database Buffers          822083584 bytes
+Redo Buffers                7880704 bytes
+Database mounted.
+Database opened.
+SQL> select name,open_mode from v$database;
+
+NAME      OPEN_MODE
+--------- --------------------
+ORCL      READ WRITE
+
+SQL> select * from v$log;
+
+    GROUP#    THREAD#  SEQUENCE#      BYTES  BLOCKSIZE    MEMBERS ARC
+---------- ---------- ---------- ---------- ---------- ---------- ---
+STATUS           FIRST_CHANGE# FIRST_TIM NEXT_CHANGE# NEXT_TIME     CON_ID
+---------------- ------------- --------- ------------ --------- ----------
+         1          1         19  209715200        512          1 NO
+CURRENT                2548230 08-OCT-25   1.8447E+19                    0
+
+         2          1         17  209715200        512          1 YES
+INACTIVE               2446591 07-OCT-25      2446624 07-OCT-25          0
+
+         3          1         18  209715200        512          1 YES
+INACTIVE               2446624 07-OCT-25      2548230 08-OCT-25          0
+
+
+SQL> set line 200 pages 200
+SQL> /
+
+    GROUP#    THREAD#  SEQUENCE#      BYTES  BLOCKSIZE    MEMBERS ARC STATUS           FIRST_CHANGEM NEXT_CHANGE# NEXT_TIME          CON_ID
+---------- ---------- ---------- ---------- ---------- ---------- --- ---------------- ------------- ------------ --------- ----------
+         1          1         19  209715200        512          1 NO  CURRENT                2548235        1.8447E+19                    0
+         2          1         17  209715200        512          1 YES INACTIVE               2446595           2446624 07-OCT-25          0
+         3          1         18  209715200        512          1 YES INACTIVE               2446625           2548230 08-OCT-25          0
+
+SQL> select current_scn from v$database;
+
+CURRENT_SCN
+-----------
+    2549384
+
+SQL> select name from v$controlfile;
+
+NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+/u01/app/oracle/oradata/ORCL/control01.ctl
+/u01/app/oracle/fast_recovery_area/ORCL/control02.ctl
+
+SQL> shutdown immediate
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+SQL> startup
+ORACLE instance started.
+
+Total System Global Area 1140849904 bytes
+Fixed Size                  8895728 bytes
+Variable Size             301989888 bytes
+Database Buffers          822083584 bytes
+Redo Buffers                7880704 bytes
+ORA-00205: error in identifying control file, check alert log for more info
+
+
+SQL> !rman target /
+
+Recovery Manager: Release 19.0.0.0.0 - Production on Wed Oct 8 12:47:24 2025
+Version 19.3.0.0.0
+
+Copyright (c) 1982, 2019, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: ORCL (not mounted)
+
+RMAN> restore controlfile from '/u01/app/oracle/fast_recovery_area/ORCL/autobackup/2025_10_08/o1_mf_s_1213965834_ngd3slyr_.bkp';
+
+Starting restore at 08-OCT-25
+using target database control file instead of recovery catalog
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=39 device type=DISK
+
+channel ORA_DISK_1: restoring control file
+channel ORA_DISK_1: restore complete, elapsed time: 00:00:01
+output file name=/u01/app/oracle/oradata/ORCL/control01.ctl
+output file name=/u01/app/oracle/fast_recovery_area/ORCL/control02.ctl
+Finished restore at 08-OCT-25
+
+RMAN> alter database mount;
+
+released channel: ORA_DISK_1
+Statement processed
+
+RMAN> restore database;
+
+Starting restore at 08-OCT-25
+Starting implicit crosscheck backup at 08-OCT-25
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=45 device type=DISK
+Crosschecked 3 objects
+Finished implicit crosscheck backup at 08-OCT-25
+
+Starting implicit crosscheck copy at 08-OCT-25
+using channel ORA_DISK_1
+Finished implicit crosscheck copy at 08-OCT-25
+
+searching for all files in the recovery area
+cataloging files...
+cataloging done
+
+List of Cataloged Files
+=======================
+File Name: /u01/app/oracle/fast_recovery_area/ORCL/autobackup/2025_10_08/o1_mf_s_1213965834_ngd3slyr_.bkp
+
+using channel ORA_DISK_1
+
+channel ORA_DISK_1: starting datafile backup set restore
+channel ORA_DISK_1: specifying datafile(s) to restore from backup set
+channel ORA_DISK_1: restoring datafile 00001 to /u01/app/oracle/oradata/ORCL/system01.dbf
+channel ORA_DISK_1: restoring datafile 00002 to /u01/app/oracle/oradata/ORCL/sha02.dbf
+channel ORA_DISK_1: restoring datafile 00003 to /u01/app/oracle/oradata/ORCL/sysaux01.dbf
+channel ORA_DISK_1: restoring datafile 00004 to /u01/app/oracle/oradata/ORCL/undotbs01.dbf
+channel ORA_DISK_1: restoring datafile 00005 to /u01/app/oracle/oradata/ORCL/sha01.dbf
+channel ORA_DISK_1: restoring datafile 00007 to /u01/app/oracle/oradata/ORCL/users01.dbf
+channel ORA_DISK_1: restoring datafile 00008 to /u01/app/oracle/oradata/ORCL/dev01.dbf
+channel ORA_DISK_1: restoring datafile 00009 to /u01/app/oracle/oradata/ORCL/udoy01.dbf
+channel ORA_DISK_1: restoring datafile 00010 to /u01/app/oracle/oradata/ORCL/stock01.dbf
+channel ORA_DISK_1: reading from backup piece /u01/app/oracle/fast_recovery_area/ORCL/backupset/2025_10_08/o1_mf_nnndf_TAG20251008T124257_ngd3qsq9_.bkp
+channel ORA_DISK_1: piece handle=/u01/app/oracle/fast_recovery_area/ORCL/backupset/2025_10_08/o1_mf_nnndf_TAG20251008T124257_ngd3qsq9_.bkp tag=TAG20251008T124257
+channel ORA_DISK_1: restored backup piece 1
+channel ORA_DISK_1: restore complete, elapsed time: 00:00:45
+Finished restore at 08-OCT-25
+
+RMAN> recover database;
+
+Starting recover at 08-OCT-25
+using channel ORA_DISK_1
+
+starting media recovery
+
+archived log for thread 1 with sequence 20 is already on disk as file /u01/app/oracle/fast_recovery_area/ORCL/archivelog/2025_10_08/o1_mf_1_20_ngd3sk3f_.arc
+archived log for thread 1 with sequence 21 is already on disk as file /u01/app/oracle/oradata/ORCL/redo03.log
+archived log file name=/u01/app/oracle/fast_recovery_area/ORCL/archivelog/2025_10_08/o1_mf_1_20_ngd3sk3f_.arc thread=1 sequence=20
+archived log file name=/u01/app/oracle/oradata/ORCL/redo03.log thread=1 sequence=21
+media recovery complete, elapsed time: 00:00:00
+Finished recover at 08-OCT-25
+
+RMAN> alter database open resetlogs;
+
+Statement processed
+
+RMAN> exit
+
+
+Recovery Manager complete.
+
+SQL> select * from v$log;
+
+    GROUP#    THREAD#  SEQUENCE#      BYTES  BLOCKSIZE    MEMBERS ARC STATUS           FIRST_CHANGE# FIRST_TIM NEXT_CHANGE# NEXT_TIME        CON_ID
+---------- ---------- ---------- ---------- ---------- ---------- --- ---------------- ------------- --------- ------------ --------- ----------
+         1          1          1  209715200        512          1 NO  CURRENT                2549780 08-OCT-25      1.8447E+19                    0
+         2          1          0  209715200        512          1 YES UNUSED                       0                         0                    0
+         3          1          0  209715200        512          1 YES UNUSED                       0                         0                    0
+
+SQL> select current_scn from v$database;
+
+CURRENT_SCN
+-----------
+    2550773
+
+
+
+
+
+
+
 
 
 
